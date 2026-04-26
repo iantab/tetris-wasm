@@ -7,6 +7,14 @@ set(RAYLIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/raylib-wasm")
 add_executable(tetris src/main.cpp
         src/grid.cpp
         src/grid.h
+        src/block.h
+        src/position.h
+        src/position.cpp
+        src/colors.h
+        src/colors.cpp
+        src/block.cpp
+        src/blocks.cpp
+        src/blocks.h
 )
 target_include_directories(tetris PRIVATE "${RAYLIB_DIR}/include" src)
 target_link_libraries(tetris PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
