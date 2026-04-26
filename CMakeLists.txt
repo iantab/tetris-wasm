@@ -4,7 +4,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Path to your downloaded raylib web build
 set(RAYLIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/raylib-wasm")
-add_executable(tetris src/main.cpp)
+add_executable(tetris src/main.cpp
+        src/grid.cpp
+        src/grid.h
+)
 target_include_directories(tetris PRIVATE "${RAYLIB_DIR}/include" src)
 target_link_libraries(tetris PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
 if (EMSCRIPTEN)
