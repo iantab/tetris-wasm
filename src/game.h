@@ -1,4 +1,5 @@
 #pragma once
+#include <random>
 #include "grid.h"
 #include "blocks.cpp"
 
@@ -12,10 +13,19 @@ public:
 
     void Draw();
 
+    void HandleInput();
+
+    void MoveBlockLeft();
+
+    void MoveBlockRight();
+
+    void MoveBlockDown();
+
     Grid grid;
 
 private:
     std::vector<Block> blocks;
     Block currentBlock;
     Block nextBlock;
+    std::mt19937 rng;
 };

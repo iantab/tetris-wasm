@@ -1,7 +1,6 @@
 #include "game.h"
-#include <random>
 
-Game::Game() {
+Game::Game() : rng(std::random_device{}()) {
     grid = Grid();
     blocks = GetAllBlocks();
     currentBlock = GetRandomBlock();
@@ -12,7 +11,8 @@ Block Game::GetRandomBlock() {
     if (blocks.empty()) {
         blocks = GetAllBlocks();
     }
-    int randomIndex = rand() % blocks.size();
+    std::uniform_int_distribution<size_t> dist(0, blocks.size() - 1);
+    size_t randomIndex = dist(rng);
     Block block = blocks[randomIndex];
     blocks.erase(blocks.begin() + randomIndex);
     return block;
@@ -25,4 +25,31 @@ std::vector<Block> Game::GetAllBlocks() {
 void Game::Draw() {
     grid.Draw();
     currentBlock.Draw();
+}
+
+void Game::HandleInput() {
+    int keyPressed = GetKeyPressed();
+    switch (keyPressed) {
+        case KEY_LEFT:
+            MoveBlockLeft();
+            break;
+        case KEY_RIGHT:
+            MoveBlockRight();
+            break;
+        case KEY_DOWN:
+            MoveBlockDown();
+            break;
+    }
+}
+
+void Game::MoveBlockLeft() {
+    currentBlock.Move(0, -1);
+}
+
+void Game::MoveBlockRight() {
+    currentBlock.Move(0, 1);
+}
+
+void Game::MoveBlockDown() {
+    currentBlock.Move(1, 0);
 }

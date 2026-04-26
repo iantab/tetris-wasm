@@ -9,6 +9,7 @@ int main() {
     Game game = Game();
 
     while (WindowShouldClose() == false) {
+        game.HandleInput();
         BeginDrawing();
         ClearBackground(darkBlue);
         game.Draw();
