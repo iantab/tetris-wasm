@@ -1,0 +1,53 @@
+# CLion / JetBrains
+.idea/
+*.iml
+
+# CMake build directories
+cmake-build-*/
+build/
+out/
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+Testing/
+
+# Emscripten build artifacts (in case any land outside cmake-build-*/)
+*.wasm
+*.wasm.map
+*.data
+*.html
+*.js
+*.js.map
+
+# Object / binary files
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.exp
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editor backups
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Source-controlled HTML (shell template) — re-include despite the *.html rule above
+!web/shell.html
