@@ -10,7 +10,7 @@ int main() {
     Grid grid = Grid();
     grid.Print();
 
-    TBlock block = TBlock();
+    OBlock block = OBlock();
 
     while (WindowShouldClose() == false) {
         BeginDrawing();
