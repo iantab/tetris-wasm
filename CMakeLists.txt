@@ -29,6 +29,7 @@ if (EMSCRIPTEN)
             "-sGL_ENABLE_GET_PROC_ADDRESS=1"
             "-sALLOW_MEMORY_GROWTH=1"
             "-sASSERTIONS=1"
+            "--preload-file=${CMAKE_SOURCE_DIR}/assets@assets"
             "--shell-file=${CMAKE_SOURCE_DIR}/web/shell.html"
     )
     set_property(TARGET tetris APPEND PROPERTY LINK_DEPENDS "${CMAKE_SOURCE_DIR}/web/shell.html")
