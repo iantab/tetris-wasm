@@ -49,5 +49,14 @@ Desktop.ini
 *.swo
 .DS_Store
 
+# Other editors
+.vscode/
+.vs/
+*.user
+
+# ccache / clangd / lsp caches
+.cache/
+.clangd/
+
 # Source-controlled HTML (shell template) — re-include despite the *.html rule above
 !web/shell.html

@@ -2,8 +2,21 @@ cmake_minimum_required(VERSION 3.20)
 project(Tetris CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-# Path to your downloaded raylib web build
-set(RAYLIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/raylib-wasm")
+
+include(FetchContent)
+set(RAYLIB_VERSION 5.5)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(BUILD_GAMES    OFF CACHE BOOL "" FORCE)
+if (EMSCRIPTEN)
+    set(PLATFORM "Web" CACHE STRING "" FORCE)
+endif()
+FetchContent_Declare(
+        raylib
+        URL https://github.com/raysan5/raylib/archive/refs/tags/${RAYLIB_VERSION}.tar.gz
+        DOWNLOAD_EXTRACT_TIMESTAMP OFF
+)
+FetchContent_MakeAvailable(raylib)
+
 add_executable(tetris src/main.cpp
         src/grid.cpp
         src/grid.h
@@ -17,8 +30,8 @@ add_executable(tetris src/main.cpp
         src/game.cpp
         src/game.h
 )
-target_include_directories(tetris PRIVATE "${RAYLIB_DIR}/include" src)
-target_link_libraries(tetris PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
+target_include_directories(tetris PRIVATE src)
+target_link_libraries(tetris PRIVATE raylib)
 if (EMSCRIPTEN)
     set(CMAKE_EXECUTABLE_SUFFIX ".html")
     target_compile_options(tetris PRIVATE -Os -Wall -Wextra)
