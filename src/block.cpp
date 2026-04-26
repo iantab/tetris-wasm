@@ -9,7 +9,7 @@ Block::Block() {
 }
 
 void Block::Draw() {
-    std::vector<Position> tiles = GetCellPosition();
+    std::vector<Position> tiles = GetCellPositions();
     for (Position item: tiles) {
         DrawRectangle(item.col * cellSize + 1,
                       item.row * cellSize + 1,
@@ -25,7 +25,7 @@ void Block::Move(int rows, int cols) {
 }
 
 
-std::vector<Position> Block::GetCellPosition() {
+std::vector<Position> Block::GetCellPositions() {
     std::vector<Position> tiles = cells[rotationState];
     std::vector<Position> movedTiles;
     for (Position item: tiles) {

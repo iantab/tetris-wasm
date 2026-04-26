@@ -12,7 +12,7 @@ public:
 
     void Move(int rows, int cols);
 
-    std::vector<Position> GetCellPosition();
+    std::vector<Position> GetCellPositions();
 
     int id;
     std::map<int, std::vector<Position> > cells;
