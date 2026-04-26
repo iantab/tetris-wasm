@@ -6,6 +6,7 @@ Game::Game() : rng(std::random_device{}()) {
   currentBlock = GetRandomBlock();
   nextBlock = GetRandomBlock();
   gameOver = false;
+  score = 0;
 }
 
 Block Game::GetRandomBlock() {
@@ -43,6 +44,7 @@ void Game::HandleInput() {
     break;
   case KEY_DOWN:
     MoveBlockDown();
+    UpdateScore(0, 1);
     break;
   case KEY_UP:
     RotateBlock();
@@ -107,7 +109,8 @@ void Game::LockBlock() {
     gameOver = true;
   }
   nextBlock = GetRandomBlock();
-  grid.ClearFullRows();
+  int rowsCleared = grid.ClearFullRows();
+  UpdateScore(rowsCleared, 0);
 }
 
 bool Game::BlockFits() {
@@ -124,4 +127,22 @@ void Game::Reset() {
   blocks = GetAllBlocks();
   currentBlock = GetRandomBlock();
   nextBlock = GetRandomBlock();
+  score = 0;
+}
+void Game::UpdateScore(int linesCleared, int moveDownPoints) {
+  switch (linesCleared) {
+  case 1:
+    score += 100;
+    break;
+  case 2:
+    score += 300;
+    break;
+  case 3:
+    score += 500;
+    break;
+  default:
+    break;
+  }
+
+  score += moveDownPoints;
 }
