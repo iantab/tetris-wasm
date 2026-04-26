@@ -14,6 +14,8 @@ add_executable(tetris src/main.cpp
         src/colors.cpp
         src/block.cpp
         src/blocks.cpp
+        src/game.cpp
+        src/game.h
 )
 target_include_directories(tetris PRIVATE "${RAYLIB_DIR}/include" src)
 target_link_libraries(tetris PRIVATE "${RAYLIB_DIR}/lib/libraylib.a")
